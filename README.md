@@ -280,6 +280,7 @@ hil_odrive_ros2_control/
 
 ## Prerequisites
 
+- **Chrono 10 + VSG** — set up with [`salhus/linux-seastack-setup`](https://github.com/salhus/linux-seastack-setup) ([`NEW_MACHINE.md`](https://github.com/salhus/linux-seastack-setup/blob/main/NEW_MACHINE.md)); build and run in a shell with `chrono10`. Workspace lives at `~/projects/work/hil/Marine_Robotics_HIL_Project_Chrono_ROS2-Controls`
 - **ROS 2 Jazzy** — source `/opt/ros/jazzy/setup.bash` in every terminal
 - **ros2_control + ros2_controllers** — `ros-jazzy-ros2-control`, `ros-jazzy-ros2-controllers`
 - **SocketCAN + can-utils** — `sudo apt-get install can-utils`

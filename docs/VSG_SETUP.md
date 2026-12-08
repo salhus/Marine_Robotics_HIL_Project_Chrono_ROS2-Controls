@@ -62,7 +62,7 @@ trips up the visualizer at runtime) under `/usr/local/share/chrono/data/`.
 > **Not using `sudo make install`?**
 > If you're building Chrono locally without installing system-wide (e.g.
 > for [SEA-Stack](https://github.com/Project-SEA-Stack/SEA-Stack) interop,
-> which requires `-DCH_USE_SIMD=OFF`), see
+> which requires a portable build: `-DCH_USE_SIMD=OFF` + Eigen align 16), see
 > [`local-chrono-build.md`](local-chrono-build.md) for the env-var setup
 > that points at the build tree instead of `/usr/local`. The VSG-side
 > setup in this doc still applies — the local-build doc covers what

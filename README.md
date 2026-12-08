@@ -325,12 +325,14 @@ export VSG_FILE_PATH=/usr/local/share/chrono/data:$HOME/Packages/vsg/share/vsgEx
 
 > **Building against a local Chrono tree (no `sudo make install`)?**
 > The env vars above assume Chrono was installed to `/usr/local`. If
-> your Chrono lives only in `~/project-chrono/build/` — required for
+> your Chrono lives in your home directory — as it must for
 > [SEA-Stack](https://github.com/Project-SEA-Stack/SEA-Stack) interop,
-> which needs `-DCH_USE_SIMD=OFF` — you'll need an additional
+> which needs a portable build (`-DCH_USE_SIMD=OFF`, Eigen align 16) — you'll need an additional
 > `Chrono_DIR` export plus a slightly different `VSG_FILE_PATH`. See
 > [`docs/local-chrono-build.md`](docs/local-chrono-build.md) for the
-> full local-build env-var block and gotchas.
+> full local-build env-var block and gotchas. On the standard workstation
+> layout (`~/project-chrono_v10/install`), the `chrono10` alias from
+> [`linux-seastack-setup`](https://github.com/salhus/linux-seastack-setup) sets all of it.
 
 Then a normal `colcon build` will pick everything up — no extra
 `--cmake-args` are needed.

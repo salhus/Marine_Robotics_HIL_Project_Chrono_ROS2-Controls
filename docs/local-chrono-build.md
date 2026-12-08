@@ -3,8 +3,15 @@
 How to point `chrono_flap_sim` at a Chrono build that lives in your home
 directory instead of `/usr/local`. This is the configuration you need
 if you're also using [SEA-Stack](https://github.com/Project-SEA-Stack/SEA-Stack)
-on the same machine — SEA-Stack requires `CH_USE_SIMD=OFF`, which
-differs from the default `/usr/local` Chrono build.
+on the same machine — SEA-Stack requires a portable Chrono
+(`CH_USE_SIMD=OFF` plus `EIGEN_MAX_ALIGN_BYTES=16`), which differs from the
+default `/usr/local` Chrono build.
+
+> **Standard workstation layout:** Chrono 10.0.0 portable is installed at
+> `~/project-chrono_v10/install` and the `chrono10` alias (plus `seastack`)
+> from [`linux-seastack-setup`](https://github.com/salhus/linux-seastack-setup)
+> exports everything below — see its `NEW_MACHINE.md` to reproduce it. This
+> guide is for hand-rolled setups.
 
 > **TL;DR** — `find_package(Chrono)` and the runtime linker each need
 > to be told where the build-tree Chrono lives. Four env vars in
@@ -16,7 +23,7 @@ differs from the default `/usr/local` Chrono build.
 
 You need the local-Chrono setup if **any** of these is true:
 
-- You're also running [SEA-Stack](https://github.com/Project-SEA-Stack/SEA-Stack) on the same machine (which requires `-DCH_USE_SIMD=OFF`)
+- You're also running [SEA-Stack](https://github.com/Project-SEA-Stack/SEA-Stack) on the same machine (which requires a portable Chrono: `-DCH_USE_SIMD=OFF` + Eigen align 16)
 - You can't or don't want to `sudo make install` a system-wide Chrono
 - You're iterating on Chrono itself and want changes picked up without re-installing
 - Your `/usr/local` Chrono is from a different version/configuration than what you need here
@@ -50,8 +57,9 @@ git checkout 10.0.0   # or whichever tag you need
 cmake -S . -B build \
   -DCMAKE_BUILD_TYPE=Release \
   -DCH_USE_SIMD=OFF \
+  -DCMAKE_CXX_FLAGS="-DEIGEN_MAX_ALIGN_BYTES=16 -DEIGEN_MAX_STATIC_ALIGN_BYTES=16" \
   -DCMAKE_PREFIX_PATH=$HOME/Packages/vsg \
-  -DENABLE_MODULE_VSG=ON
+  -DCH_ENABLE_MODULE_VSG=ON
 cmake --build build -j$(nproc)
 ```
 
